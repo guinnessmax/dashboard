@@ -219,22 +219,3 @@ render();
 </script>
 </body>
 </html>
-function render(){
-var sorted=SKILLS.slice().sort(function(a,b){return b.level-a.level||a.name.localeCompare(b.name)});
-var list=document.getElementById("skills-list");
-list.innerHTML=sorted.map(function(s){var c=CATS[s.cat];var pct=(s.level/s.max)*100;var act=activeSkill===s.name;
-return '<div class="skill-bar '+(act?"active":"")+'" onclick="toggle(\x27'+s.name+'\x27)"><div class="skill-top"><span class="skill-name"><span class="icon" style="color:'+c.color+'">'+c.icon+'</span> '+s.name+'</span><span class="skill-right"><span class="skill-sessions">'+s.sess.length+' sesji</span><span class="skill-level" style="color:'+c.color+'">'+s.level+'/'+s.max+'</span></span></div><div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%;background:linear-gradient(90deg,'+c.color+'90,'+c.color+')"></div></div></div>';
-}).join("");
-document.getElementById("timeline-title").textContent=activeSkill?"sesje z \""+activeSkill+"\"":"historia sesji";
-var tl=document.getElementById("timeline");
-tl.innerHTML=SESSIONS.slice().reverse().map(function(s){
-var hl=!activeSkill||s.skills.indexOf(activeSkill)>=0;var dim=activeSkill&&!hl;
-var accent=typeColors[s.type]||"#6366f1";
-var tags=s.skills.map(function(sk){var skill=SKILLS.find(function(x){return x.name===sk});var cat=skill?CATS[skill.cat]:null;var bg=cat?cat.color+"15":"#1e293b";var fg=cat?cat.color:"#64748b";return '<span class="session-tag" style="background:'+bg+';color:'+fg+'">'+sk+'</span>';}).join("");
-return '<div class="session-item '+(dim?"dim":"")+'"><div class="tl-line"><div class="tl-dot '+(hl?"lit":"")+'" style="'+(hl?"border-color:'+accent+';background:'+accent+';box-shadow:0 0 10px '+accent+'40":"")+'"></div><div class="tl-tail"></div></div><div class="session-body"><div class="session-head"><span class="session-id" style="color:'+accent+'">'+s.id+'</span><span class="session-meta">'+s.date+' \u00B7 '+s.hours+'h</span></div><div class="session-title">'+s.title+'</div><div class="session-tags">'+tags+'</div></div></div>';
-}).join("");}
-function toggle(name){activeSkill=activeSkill===name?null:name;render();}
-render();
-</script>
-</body>
-</html>
