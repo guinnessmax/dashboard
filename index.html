@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lukasz Kendzia - AI Systems Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b13;--panel:#12121e;--border:#1c1c30;--text:#cdd6f4;--muted:#64748b;--dim:#475569;--accent:#6366f1;--cyan:#22d3ee;--purple:#a78bfa;--green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;padding:28px 32px;line-height:1.5}
+@media(max-width:700px){body{padding:16px 12px}}
+.container{max-width:960px;margin:0 auto}
+.header{text-align:center;margin-bottom:28px}
+.header .tag{display:inline-block;padding:3px 14px;border-radius:4px;background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.12);font-size:8px;letter-spacing:5px;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.header h1{font-size:28px;font-weight:800;color:#f1f5f9;letter-spacing:-0.5px}
+.header .sub{font-size:11px;color:var(--dim);margin-top:4px}
+@media(max-width:700px){.header h1{font-size:22px}}
+.intro{background:var(--panel);border-radius:10px;border:1px solid var(--border);padding:20px 24px;margin-bottom:20px;display:flex;gap:20px;align-items:center}
+.intro-icon{font-size:48px;flex-shrink:0;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:rgba(99,102,241,0.08);border-radius:12px}
+.intro-text p{font-size:12px;color:#94a3b8;margin-bottom:6px}
+.intro-text p:last-child{margin-bottom:0}
+.intro-text strong{color:#e2e8f0}
+@media(max-width:700px){.intro{flex-direction:column;text-align:center;padding:16px}}
+.stats{display:flex;background:var(--panel);border-radius:10px;border:1px solid var(--border);margin-bottom:20px;overflow:hidden}
+.stat{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 8px}
+.stat-val{font-size:30px;font-weight:800;line-height:1}
+.stat-label{font-size:8px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:2px}
+.stat-div{width:1px;background:var(--border)}
+@media(max-width:700px){.stat-val{font-size:22px}.stat{padding:12px 4px}}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+@media(max-width:700px){.projects-grid{grid-template-columns:1fr}}
+.project-card{background:var(--panel);border-radius:10px;border:1px solid var(--border);padding:16px;transition:border-color 0.3s}
+.project-card:hover{border-color:rgba(99,102,241,0.3)}
+.project-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.project-head .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.project-head .name{font-size:13px;font-weight:700;color:#e2e8f0}
+.project-desc{font-size:10px;color:#94a3b8;margin-bottom:10px;line-height:1.5}
+.project-metrics{display:flex;gap:12px;flex-wrap:wrap}
+.metric{display:flex;flex-direction:column}
+.metric-val{font-size:14px;font-weight:700}
+.metric-label{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.project-link{display:inline-block;margin-top:10px;font-size:9px;color:var(--accent);text-decoration:none;letter-spacing:1px;text-transform:uppercase}
+.project-link:hover{text-decoration:underline}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--panel);border-radius:10px;border:1px solid var(--border);padding:14px 12px}
+.panel-title{font-size:9px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;padding:0 2px}
+.skill-bar{padding:8px 10px;border-radius:6px;cursor:pointer;transition:background 0.2s}
+.skill-bar:hover{background:rgba(255,255,255,0.02)}
+.skill-bar.active{background:rgba(99,102,241,0.06)}
+.skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.skill-name{font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:6px}
+.skill-right{display:flex;align-items:center;gap:8px}
+.skill-sessions{font-size:9px;color:var(--dim)}
+.skill-level{font-size:10px;font-weight:700}
+.bar-bg{height:4px;background:#1e293b;border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;transition:width 0.5s}
+.session-item{display:flex;gap:12px;align-items:stretch;transition:opacity 0.3s}
+.session-item.dim{opacity:0.15}
+.tl-line{display:flex;flex-direction:column;align-items:center;width:20px}
+.tl-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--border);transition:all 0.3s}
+.tl-dot.lit{border-color:var(--accent);background:var(--accent);box-shadow:0 0 10px rgba(99,102,241,0.4)}
+.tl-tail{flex:1;width:1px;background:var(--border)}
+.session-body{flex:1;padding-bottom:14px}
+.session-head{display:flex;justify-content:space-between;align-items:baseline}
+.session-id{font-size:13px;font-weight:700}
+.session-meta{font-size:9px;color:var(--dim)}
+.session-title{font-size:12px;color:#94a3b8;margin-top:3px}
+.session-tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.session-tag{font-size:9px;padding:2px 7px;border-radius:4px}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:700px){.ach-grid{grid-template-columns:1fr}}
+.ach-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#16162a;border:1px solid #1e1e35}
+.ach-icon{font-size:24px}.ach-content{flex:1}
+.ach-title{font-size:11px;color:#e2e8f0;font-weight:600}
+.ach-desc{font-size:9px;color:var(--muted)}
+.ach-date{font-size:8px;color:#2a2a40}
+.footer{text-align:center;font-size:8px;color:#1a1a28;padding:16px 0}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="tag">growth tracker</div>
+<h1>Lukasz Kendzia</h1>
+<div class="sub">AI Systems Architect | vibe coding</div>
+</div>
+<div class="intro">
+<div class="intro-icon">&#129504;</div>
+<div class="intro-text">
+<p><strong>Uwielbiam automatyzacje.</strong> Projektuje systemy AI, ktore pracuja za mnie — i buduje nowe kazdego dnia.</p>
+<p>Nie pisze kodu. Opisuje ludzkim jezykiem co ma dzialac, AI to implementuje. Efekt: wieloagentowy system z pamiecia, automatyczny CRM, 5+ zautomatyzowanych kanalow social media i publiczne portfolio.</p>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><span class="stat-val" style="color:var(--accent)">6</span><span class="stat-label">Sesji</span></div>
+<div class="stat-div"></div>
+<div class="stat"><span class="stat-val" style="color:var(--cyan)">17.5h</span><span class="stat-label">Czas</span></div>
+<div class="stat-div"></div>
+<div class="stat"><span class="stat-val" style="color:var(--purple)">16</span><span class="stat-label">Skilli</span></div>
+<div class="stat-div"></div>
+<div class="stat"><span class="stat-val" style="color:var(--green)">4</span><span class="stat-label">Repo</span></div>
+<div class="stat-div"></div>
+<div class="stat"><span class="stat-val" style="color:var(--yellow)">17</span><span class="stat-label">Wiki</span></div>
+<div class="stat-div"></div>
+<div class="stat"><span class="stat-val" style="color:var(--red)">33</span><span class="stat-label">SOPS</span></div>
+</div>
+<div class="panel" style="margin-bottom:20px">
+<div class="panel-title">tech stack</div>
+<div class="intro" style="margin-bottom:0;border:none;padding:12px 16px">
+<div class="intro-icon" style="font-size:32px;width:48px;height:48px">&#9881;</div>
+<div class="intro-text">
+<p><strong>OpenClaw 2026.3</strong> — open-source framework do budowania agentow AI. Zarzadzanie wieloma agentami, Discord/Telegram, pamiec, skills, gateway.</p>
+<p>Moj system: <strong>Luna</strong> (Gemini 3 Flash) dziala 24/7 na VPS. <strong>Opus 4.6</strong> (Claude) planuje sesje. Vault (Obsidian) przechowuje pamiec z kompresja 59x. Sekrety w SOPS+age.</p>
+</div>
+</div>
+</div>
+<div class="projects-grid">
+<div class="project-card">
+<div class="project-head"><div class="dot" style="background:var(--purple)"></div><span class="name">ai-model-benchmark</span></div>
+<div class="project-desc">Framework do testowania modeli AI na realnych scenariuszach. Automatyczna ocena przez LLM-as-judge.</div>
+<div class="project-metrics">
+<div class="metric"><span class="metric-val" style="color:var(--purple)">10</span><span class="metric-label">Scenariuszy</span></div>
+<div class="metric"><span class="metric-val" style="color:var(--purple)">6</span><span class="metric-label">Modeli</span></div>
+<div class="metric"><span class="metric-val" style="color:var(--green)">+16 pkt</span><span class="metric-label">Po optymalizacji</span></div>
+</div>
+<a class="project-link" href="https://github.com/guinnessmax/ai-model-benchmark" target="_blank">&#8594; GitHub</a>
+</div>
+<div class="project-card">
+<div class="project-head"><div class="dot" style="background:var(--orange)"></div><span class="name">openclaw-crm-pipeline</span></div>
+<div class="project-desc">Automatyczny CRM: nagranie rozmowy &#8594; transkrypcja &#8594; ekstrakcja danych &#8594; profil klienta w Notion.</div>
+<div class="project-metrics">
+<div class="metric"><span class="metric-val" style="color:var(--orange)">95</span><span class="metric-label">Nagran/dzien</span></div>
+<div class="metric"><span class="metric-val" style="color:var(--green)">92%</span><span class="metric-label">Taniej</span></div>
+<div class="metric"><span class="metric-val" style="color:var(--cyan)">~2h</span><span class="metric-label">Saved/day</span></div>
+</div>
+<a class="project-link" href="https://github.com/guinnessmax/openclaw-crm-pipeline" target="_blank">&#8594; GitHub</a>
+</div>
+<div class="project-card">
+<div class="project-head"><div class="dot" style="background:var(--green)"></div><span class="name">growth-manager</span></div>
+<div class="project-desc">System sledzenia nauki i postepow. Automatyczne logi sesji, lekcje z bledow, tracking umiejetnosci.</div>
+<div class="project-metrics">
+<div class="metric"><span class="metric-val" style="color:var(--green)">5+</span><span class="metric-label">Social media</span></div>
+<div class="metric"><span class="metric-val" style="color:var(--green)">57k</span><span class="metric-label">Zasiegu</span></div>
+</div>
+<a class="project-link" href="https://github.com/guinnessmax/growth-manager" target="_blank">&#8594; GitHub</a>
+</div>
+<div class="project-card">
+<div class="project-head"><div class="dot" style="background:var(--cyan)"></div><span class="name">clawvault-memory</span></div>
+<div class="project-desc">System pamieci dla agentow AI. Vault z wiki-linkami, cykl sleep/wake, handoff miedzy agentami.</div>
+<div class="project-metrics">
+<div class="metric"><span class="metric-val" style="color:var(--cyan)">59x</span><span class="metric-label">Kompresja</span></div>
+<div class="metric"><span class="metric-val" style="color:var(--cyan)">100%</span><span class="metric-label">Accuracy</span></div>
+</div>
+<a class="project-link" href="https://github.com/guinnessmax/clawvault-memory" target="_blank">&#8594; GitHub</a>
+</div>
+</div>
+<div class="two-col">
+<div class="panel"><div class="panel-title">umiejetnosci</div><div id="skills-list"></div></div>
+<div class="panel"><div class="panel-title" id="timeline-title">historia sesji</div><div id="timeline"></div></div>
+</div>
+<div class="panel" style="margin-bottom:20px">
+<div class="panel-title">osiagniecia</div>
+<div class="ach-grid">
+<div class="ach-card"><span class="ach-icon">&#127959;</span><div class="ach-content"><div class="ach-title">System Architect</div><div class="ach-desc">Wieloagentowy system AI na VPS</div></div><span class="ach-date">OPS-1</span></div>
+<div class="ach-card"><span class="ach-icon">&#128272;</span><div class="ach-content"><div class="ach-title">Security First</div><div class="ach-desc">33 klucze w SOPS+age</div></div><span class="ach-date">OPS-6</span></div>
+<div class="ach-card"><span class="ach-icon">&#128202;</span><div class="ach-content"><div class="ach-title">Data Driven</div><div class="ach-desc">Benchmark 6 modeli x 10 scenariuszy</div></div><span class="ach-date">OPS-3</span></div>
+<div class="ach-card"><span class="ach-icon">&#128025;</span><div class="ach-content"><div class="ach-title">Open Source</div><div class="ach-desc">4 repozytoria na GitHub</div></div><span class="ach-date">OPS-6</span></div>
+<div class="ach-card"><span class="ach-icon">&#128221;</span><div class="ach-content"><div class="ach-title">Knowledge Base</div><div class="ach-desc">17 stron wiki + vault</div></div><span class="ach-date">OPS-6</span></div>
+<div class="ach-card"><span class="ach-icon">&#9889;</span><div class="ach-content"><div class="ach-title">Optimizer</div><div class="ach-desc">Prompty 2.4x krotsze, +16 pkt</div></div><span class="ach-date">OPS-5</span></div>
+</div></div>
+<div class="footer">github.com/guinnessmax | auto-updated by Luna</div>
+</div>
+<script>
+var CATS={ai:{color:"#a78bfa",icon:"\u25C6"},infra:{color:"#22d3ee",icon:"\u25B2"},code:{color:"#34d399",icon:"\u25CF"},sec:{color:"#f87171",icon:"\u25A0"},comm:{color:"#fbbf24",icon:"\u25C7"},proj:{color:"#fb923c",icon:"\u2605"}};
+var SKILLS=[
+{name:"Bash",level:4,max:5,cat:"infra",sess:["OPS-2","OPS-5","OPS-6"]},
+{name:"Prompt Eng.",level:4,max:5,cat:"ai",sess:["OPS-5"]},
+{name:"Python",level:3,max:5,cat:"code",sess:["OPS-3","OPS-6"]},
+{name:"VPS",level:3,max:5,cat:"infra",sess:["OPS-1"]},
+{name:"OpenClaw",level:3,max:5,cat:"ai",sess:["OPS-1"]},
+{name:"SOPS",level:3,max:5,cat:"sec",sess:["OPS-2","OPS-6"]},
+{name:"Vault",level:3,max:5,cat:"ai",sess:["OPS-4"]},
+{name:"Notion API",level:3,max:5,cat:"code",sess:["OPS-4","OPS-6"]},
+{name:"Benchmark",level:3,max:5,cat:"ai",sess:["OPS-3","OPS-5"]},
+{name:"Git",level:2,max:5,cat:"code",sess:["OPS-6"]},
+{name:"GitHub",level:2,max:5,cat:"code",sess:["OPS-6"]},
+{name:"Discord",level:2,max:5,cat:"comm",sess:["OPS-1"]},
+{name:"OpenRouter",level:2,max:5,cat:"ai",sess:["OPS-3"]},
+{name:"Cron",level:2,max:5,cat:"infra",sess:["OPS-2"]},
+{name:"YAML",level:2,max:5,cat:"code",sess:["OPS-5"]},
+{name:"CRM",level:2,max:5,cat:"proj",sess:["OPS-4"]}];
+var SESSIONS=[
+{id:"OPS-1",date:"2026-02-24",title:"Setup OpenClaw + VPS",skills:["VPS","OpenClaw","Discord"],hours:2,type:"setup"},
+{id:"OPS-2",date:"2026-03-01",title:"SOPS, crony, agenci",skills:["SOPS","Cron","Bash"],hours:3,type:"infra"},
+{id:"OPS-3",date:"2026-03-01",title:"Benchmark modeli AI",skills:["Benchmark","OpenRouter","Python"],hours:2.5,type:"ai"},
+{id:"OPS-4",date:"2026-03-02",title:"CRM, vault, kompresja 59x",skills:["CRM","Vault","Notion API"],hours:3,type:"project"},
+{id:"OPS-5",date:"2026-03-04",title:"Identity benchmark, STYLE.md",skills:["Prompt Eng.","Benchmark","Bash","YAML"],hours:4,type:"ai"},
+{id:"OPS-6",date:"2026-03-05",title:"Wiki, GitHub, SOPS, CV",skills:["Notion API","Git","GitHub","SOPS","Python"],hours:3,type:"infra"}];
+var typeColors={setup:"#6366f1",infra:"#22d3ee",ai:"#a78bfa",project:"#fb923c"};
+var activeSkill=null;
+function render(){
+var sorted=SKILLS.slice().sort(function(a,b){return b.level-a.level||a.name.localeCompare(b.name)});
+var list=document.getElementById("skills-list");
+list.innerHTML=sorted.map(function(s){var c=CATS[s.cat];var pct=(s.level/s.max)*100;var act=activeSkill===s.name;
+return '<div class="skill-bar '+(act?"active":"")+'" onclick="toggle(\x27'+s.name+'\x27)"><div class="skill-top"><span class="skill-name"><span class="icon" style="color:'+c.color+'">'+c.icon+'</span> '+s.name+'</span><span class="skill-right"><span class="skill-sessions">'+s.sess.length+' sesji</span><span class="skill-level" style="color:'+c.color+'">'+s.level+'/'+s.max+'</span></span></div><div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%;background:linear-gradient(90deg,'+c.color+'90,'+c.color+')"></div></div></div>';
+}).join("");
+document.getElementById("timeline-title").textContent=activeSkill?"sesje z \""+activeSkill+"\"":"historia sesji";
+var tl=document.getElementById("timeline");
+tl.innerHTML=SESSIONS.slice().reverse().map(function(s){
+var hl=!activeSkill||s.skills.indexOf(activeSkill)>=0;var dim=activeSkill&&!hl;
+var accent=typeColors[s.type]||"#6366f1";
+var tags=s.skills.map(function(sk){var skill=SKILLS.find(function(x){return x.name===sk});var cat=skill?CATS[skill.cat]:null;var bg=cat?cat.color+"15":"#1e293b";var fg=cat?cat.color:"#64748b";return '<span class="session-tag" style="background:'+bg+';color:'+fg+'">'+sk+'</span>';}).join("");
+return '<div class="session-item '+(dim?"dim":"")+'"><div class="tl-line"><div class="tl-dot '+(hl?"lit":"")+'" style="'+(hl?"border-color:'+accent+';background:'+accent+';box-shadow:0 0 10px '+accent+'40":"")+'"></div><div class="tl-tail"></div></div><div class="session-body"><div class="session-head"><span class="session-id" style="color:'+accent+'">'+s.id+'</span><span class="session-meta">'+s.date+' \u00B7 '+s.hours+'h</span></div><div class="session-title">'+s.title+'</div><div class="session-tags">'+tags+'</div></div></div>';
+}).join("");}
+function toggle(name){activeSkill=activeSkill===name?null:name;render();}
+render();
+</script>
+</body>
+</html>
+function render(){
+var sorted=SKILLS.slice().sort(function(a,b){return b.level-a.level||a.name.localeCompare(b.name)});
+var list=document.getElementById("skills-list");
+list.innerHTML=sorted.map(function(s){var c=CATS[s.cat];var pct=(s.level/s.max)*100;var act=activeSkill===s.name;
+return '<div class="skill-bar '+(act?"active":"")+'" onclick="toggle(\x27'+s.name+'\x27)"><div class="skill-top"><span class="skill-name"><span class="icon" style="color:'+c.color+'">'+c.icon+'</span> '+s.name+'</span><span class="skill-right"><span class="skill-sessions">'+s.sess.length+' sesji</span><span class="skill-level" style="color:'+c.color+'">'+s.level+'/'+s.max+'</span></span></div><div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%;background:linear-gradient(90deg,'+c.color+'90,'+c.color+')"></div></div></div>';
+}).join("");
+document.getElementById("timeline-title").textContent=activeSkill?"sesje z \""+activeSkill+"\"":"historia sesji";
+var tl=document.getElementById("timeline");
+tl.innerHTML=SESSIONS.slice().reverse().map(function(s){
+var hl=!activeSkill||s.skills.indexOf(activeSkill)>=0;var dim=activeSkill&&!hl;
+var accent=typeColors[s.type]||"#6366f1";
+var tags=s.skills.map(function(sk){var skill=SKILLS.find(function(x){return x.name===sk});var cat=skill?CATS[skill.cat]:null;var bg=cat?cat.color+"15":"#1e293b";var fg=cat?cat.color:"#64748b";return '<span class="session-tag" style="background:'+bg+';color:'+fg+'">'+sk+'</span>';}).join("");
+return '<div class="session-item '+(dim?"dim":"")+'"><div class="tl-line"><div class="tl-dot '+(hl?"lit":"")+'" style="'+(hl?"border-color:'+accent+';background:'+accent+';box-shadow:0 0 10px '+accent+'40":"")+'"></div><div class="tl-tail"></div></div><div class="session-body"><div class="session-head"><span class="session-id" style="color:'+accent+'">'+s.id+'</span><span class="session-meta">'+s.date+' \u00B7 '+s.hours+'h</span></div><div class="session-title">'+s.title+'</div><div class="session-tags">'+tags+'</div></div></div>';
+}).join("");}
+function toggle(name){activeSkill=activeSkill===name?null:name;render();}
+render();
+</script>
+</body>
+</html>
